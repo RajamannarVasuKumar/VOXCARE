@@ -73,21 +73,14 @@ elif st.session_state.page == "health":
     st.write("Speak in Telugu / Hindi / English. No typing needed.")
     audio = st.audio_input("Wispr Flow - Record your voice here", key="wispr_audio")
     user_q = st.text_input("How can I help you today?", key="health_q")
-    send = st.button("Send")
-    final_q = user_q.strip()
-    # Wispr Flow: Voice -> Text
-    if audio is not None:
-        audio_bytes = audio.getvalue()
-        if audio_bytes:
-            with st.spinner("Wispr Flow is listening to your voice..."):
-                transcribed = transcribe_with_wispr_flow(audio_bytes, GEMINI_KEY)
-            if transcribed and "error" not in transcribed.lower():
-                final_q = transcribed
-                st.write("Wispr Flow heard: " + transcribed)
-            elif transcribed:
-                st.write(transcribed)
-    if send and final_q:
-        st.session_state.chat.append(("user", final_q))
-        ans = ask_gemini("You are VOXCARE Health Assistant. Answer in simple, friendly English. Give general health information only, not a diagnosis. Always advise to consult a doctor for serious symptoms. Question: " + final_q, GEMINI_KEY)
-        st.session_state.chat.append(("ai", ans))
-        st.rerun()
+    if st.button("Send"):
+        final_q = user_q.strip()
+        if not final_q and audio is not None:
+            with st.spinner("Wispr Flow is listening..."):
+                final_q = transcribe_with_wispr_flow(audio.getvalue(), GEMINI_KEY)
+            st.write("Wispr Flow heard: " + final_q)
+        if final_q:
+            st.session_state.chat.append(("user", final_q))
+            ans = ask_gemini("You are VOXCARE Health Assistant. Answer in simple English. Give general health info only. Question: " + final_q, GEMINI_KEY)
+            st.session_state.chat.append(("ai", ans))
+            st.rerun()
