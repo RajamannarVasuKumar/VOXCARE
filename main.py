@@ -4,7 +4,10 @@ from voxcare import CITIES, get_nearest_hospital, get_sorted_hospitals, ask_gemi
 
 st.set_page_config(page_title="VOXCARE", layout="centered")
 
-# --- BIG BUTTONS STYLE ---
+query_page = st.query_params.get("page", "")
+if query_page in ["home", "emergency", "health"]:
+    st.session_state.page = query_page
+
 st.markdown("""
 <style>
 div.stButton > button {
@@ -14,6 +17,20 @@ div.stButton > button {
     border-radius: 15px !important;
     width: 100% !important;
 }
+.big-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none !important;
+    color: white !important;
+    font-size: 21px !important;
+    font-weight: bold !important;
+    padding: 18px 10px;
+    border-radius: 15px;
+    margin: 10px 0px;
+    width: 100%;
+}
+.red-btn { background: #FF2D2D !important; }
+.blue-btn { background: #1E88E5 !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -36,13 +53,8 @@ if st.session_state.page == "home":
     lat, lon = CITIES[st.session_state.city]
     st.selectbox("Language", ["English", "Telugu", "Hindi"])
 
-    # FIX IDI - use_container_width=True add chesanu
-    if st.button("🚨 EMERGENCY", use_container_width=True):
-        st.session_state.page = "emergency"
-        st.rerun()
-    if st.button("💚 HEALTH ASSISTANT", use_container_width=True):
-        st.session_state.page = "health"
-        st.rerun()
+    st.markdown('<a href="?page=emergency" target="_self" class="big-btn red-btn">🚨 EMERGENCY</a>', unsafe_allow_html=True)
+    st.markdown('<a href="?page=health" target="_self" class="big-btn blue-btn">HEALTH ASSISTANT</a>', unsafe_allow_html=True)
 
     st.write("---")
     st.write("**About Project**")
@@ -54,6 +66,7 @@ if st.session_state.page == "home":
 elif st.session_state.page == "emergency":
     if st.button("⬅ Back", use_container_width=True):
         st.session_state.page = "home"
+        st.query_params.clear()
         st.rerun()
     st.title("🚨 EMERGENCY")
     st.write("Emergency Guidelines, Ambulance Dispatch, GPS Tracking, Nearest Hospital")
@@ -79,8 +92,9 @@ elif st.session_state.page == "emergency":
 elif st.session_state.page == "health":
     if st.button("⬅ Back", use_container_width=True):
         st.session_state.page = "home"
+        st.query_params.clear()
         st.rerun()
-    st.title("💚 HEALTH ASSISTANT")
+    st.title("HEALTH ASSISTANT")
     st.write("🟢 Online")
 
     if len(st.session_state.chat) == 0:
