@@ -4,7 +4,7 @@ from voxcare import CITIES, get_nearest_hospital, get_sorted_hospitals, ask_gemi
 
 st.set_page_config(page_title="VOXCARE", layout="centered")
 
-# --- BIG BUTTONS STYLE - RED FOR EMERGENCY, GREEN FOR HEALTH ---
+# --- BIG BUTTONS STYLE ---
 st.markdown("""
 <style>
 div.stButton > button {
@@ -33,14 +33,14 @@ if st.session_state.page == "home":
     st.title("VOXCARE")
     st.write("INDIA WIDE | Emergency and Health Assistant")
     st.session_state.city = st.selectbox("Select City", list(CITIES.keys()))
-    # Lat / Lon hidden - code lo matrame vaduthunnam, screen meeda chupincham
     lat, lon = CITIES[st.session_state.city]
     st.selectbox("Language", ["English", "Telugu", "Hindi"])
 
-    if st.button("🚨 EMERGENCY"):
+    # FIX IDI - use_container_width=True add chesanu
+    if st.button("🚨 EMERGENCY", use_container_width=True):
         st.session_state.page = "emergency"
         st.rerun()
-    if st.button("💚 HEALTH ASSISTANT"):
+    if st.button("💚 HEALTH ASSISTANT", use_container_width=True):
         st.session_state.page = "health"
         st.rerun()
 
@@ -52,7 +52,7 @@ if st.session_state.page == "home":
 
 # ================= EMERGENCY PAGE =================
 elif st.session_state.page == "emergency":
-    if st.button("⬅ Back"):
+    if st.button("⬅ Back", use_container_width=True):
         st.session_state.page = "home"
         st.rerun()
     st.title("🚨 EMERGENCY")
@@ -70,15 +70,14 @@ elif st.session_state.page == "emergency":
     for h in hospitals[:3]:
         st.write(h["name"] + " - " + str(h["distance_km"]) + " KM - " + str(h.get("phone", "")))
 
-    st.link_button("🔍 Search Hospitals in Google Maps", "https://www.google.com/maps/search/hospital+near+" + str(lat) + "," + str(lon))
+    st.link_button("🔍 Search Hospitals in Google Maps", "https://www.google.com/maps/search/hospital+near+" + str(lat) + "," + str(lon), use_container_width=True)
 
-    if st.button("🚨 I AM IN EMERGENCY - HELP"):
-        # Balloons teesesanu - Emergency lo balloons vaddu
+    if st.button("🚨 I AM IN EMERGENCY - HELP", use_container_width=True):
         st.error("🚨 Alert Sent! Ambulance Booked - Reaching in 10 mins. Police and Family notified.")
 
 # ================= HEALTH ASSISTANT PAGE =================
 elif st.session_state.page == "health":
-    if st.button("⬅ Back"):
+    if st.button("⬅ Back", use_container_width=True):
         st.session_state.page = "home"
         st.rerun()
     st.title("💚 HEALTH ASSISTANT")
@@ -87,7 +86,6 @@ elif st.session_state.page == "health":
     if len(st.session_state.chat) == 0:
         st.write("Hi! How can I help you today?")
 
-    # --- CHATGPT LA BUBBLES ---
     for role, msg in st.session_state.chat:
         if role == "user":
             st.markdown(f"<div style='text-align:right; background:#dcf8c6; padding:12px; border-radius:15px; margin:8px 0px 8px 40px;'>{msg}</div>", unsafe_allow_html=True)
@@ -99,7 +97,7 @@ elif st.session_state.page == "health":
     audio = st.audio_input("🎙️ Wispr Flow - Record your voice here", key="wispr_audio")
     user_q = st.text_input("How can I help you today?", key="health_q")
 
-    if st.button("Send"):
+    if st.button("Send", use_container_width=True):
         final_q = user_q.strip()
         if not final_q and audio is not None:
             with st.spinner("Wispr Flow is listening..."):
