@@ -41,7 +41,7 @@ Nearest hospital is shown using Latitude and Longitude distance calculation.
 ## Live Demo
 - Streamlit App: https://voxcare-tn7vvlba8j8uatlpbg5cl2.streamlit.app/
 - Project / GitHub: https://github.com/RajamannarVasuKumar/VOXCARE
-- Demo Video: PASTE_YOUR_VIDEO_LINK_HERE
+- Demo Video: https://youtube.com/shorts/FHEbBEyoHOo?si=nQEK1CukGiMJSPJw
 
 ## Tech Stack
 - Streamlit
