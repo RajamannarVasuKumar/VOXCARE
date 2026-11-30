@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Guntur Government General Hospital",
+    "city": "Guntur",
+    "lat": 16.3025,
+    "lon": 80.4385,
+    "phone": "0863-2234611",
+    "ambulance": "108",
+    "address": "Kothapet, Guntur, Andhra Pradesh 522001"
+  },
+  {
+    "name": "Manipal Hospitals Guntur",
+    "city": "Guntur",
+    "lat": 16.3142,
+    "lon": 80.4289,
+    "phone": "0863-2345000",
+    "ambulance": "108",
+    "address": "Ring Road, Guntur, Andhra Pradesh 522002"
+  },
+  {
+    "name": "NRI General Hospital Guntur",
+    "city": "Guntur",
+    "lat": 16.2998,
+    "lon": 80.4412,
+    "phone": "0863-2233333",
+    "ambulance": "108",
+    "address": "Chinakakani, Guntur, Andhra Pradesh 522503"
+  },
+  {
+    "name": "Osmania General Hospital",
+    "city": "Hyderabad",
+    "lat": 17.3743,
+    "lon": 78.4818,
+    "phone": "040-24600146",
+    "ambulance": "108",
+    "address": "Afzalgunj, Hyderabad, Telangana 500012"
+  },
+  {
+    "name": "Gandhi Hospital Secunderabad",
+    "city": "Hyderabad",
+    "lat": 17.4313,
+    "lon": 78.4989,
+    "phone": "040-27502742",
+    "ambulance": "108",
+    "address": "Musheerabad, Secunderabad, Telangana 500003"
+  },
+  {
+    "name": "Apollo Hospitals Jubilee Hills",
+    "city": "Hyderabad",
+    "lat": 17.4156,
+    "lon": 78.4085,
+    "phone": "040-23607777",
+    "ambulance": "108",
+    "address": "Jubilee Hills, Hyderabad, Telangana 500033"
+  },
+  {
+    "name": "Government General Hospital Vijayawada",
+    "city": "Vijayawada",
+    "lat": 16.5115,
+    "lon": 80.6312,
+    "phone": "0866-2452244",
+    "ambulance": "108",
+    "address": "Hanumanpet, Vijayawada, Andhra Pradesh 520003"
+  },
+  {
+    "name": "Manipal Hospitals Vijayawada",
+    "city": "Vijayawada",
+    "lat": 16.5021,
+    "lon": 80.6498,
+    "phone": "0866-6811111",
+    "ambulance": "108",
+    "address": "Tadepalli, Vijayawada, Andhra Pradesh 522501"
+  },
+  {
+    "name": "King George Hospital",
+    "city": "Vizag",
+    "lat": 17.7094,
+    "lon": 83.3042,
+    "phone": "0891-2566300",
+    "ambulance": "108",
+    "address": "Maharanipeta, Visakhapatnam, Andhra Pradesh 530002"
+  },
+  {
+    "name": "Apollo Hospitals Vizag",
+    "city": "Vizag",
+    "lat": 17.7205,
+    "lon": 83.3152,
+    "phone": "0891-2727272",
+    "ambulance": "108",
+    "address": "Seethammadhara, Visakhapatnam, Andhra Pradesh 530013"
+  },
+  {
+    "name": "Rajiv Gandhi Government General Hospital",
+    "city": "Chennai",
+    "lat": 13.0878,
+    "lon": 80.2785,
+    "phone": "044-25305000",
+    "ambulance": "108",
+    "address": "Poonamallee High Road, Chennai, Tamil Nadu 600003"
+  },
+  {
+    "name": "Apollo Hospitals Greams Road",
+    "city": "Chennai",
+    "lat": 13.0592,
+    "lon": 80.2537,
+    "phone": "044-28293333",
+    "ambulance": "108",
+    "address": "Greams Road, Chennai, Tamil Nadu 600006"
+  },
+  {
+    "name": "Victoria Hospital",
+    "city": "Bengaluru",
+    "lat": 12.9621,
+    "lon": 77.5734,
+    "phone": "080-26703244",
+    "ambulance": "108",
+    "address": "KR Market, Bengaluru, Karnataka 560002"
+  },
+  {
+    "name": "Manipal Hospitals Old Airport Road",
+    "city": "Bengaluru",
+    "lat": 12.9592,
+    "lon": 77.6444,
+    "phone": "080-25024444",
+    "ambulance": "108",
+    "address": "Old Airport Road, Bengaluru, Karnataka 560017"
+  },
+  {
+    "name": "KEM Hospital Mumbai",
+    "city": "Mumbai",
+    "lat": 19.0025,
+    "lon": 72.8421,
+    "phone": "022-24107000",
+    "ambulance": "108",
+    "address": "Parel, Mumbai, Maharashtra 400012"
+  },
+  {
+    "name": "Lilavati Hospital Bandra",
+    "city": "Mumbai",
+    "lat": 19.0505,
+    "lon": 72.8283,
+    "phone": "022-26421111",
+    "ambulance": "108",
+    "address": "Bandra West, Mumbai, Maharashtra 400050"
+  },
+  {
+    "name": "AIIMS New Delhi",
+    "city": "Delhi",
+    "lat": 28.5672,
+    "lon": 77.2100,
+    "phone": "011-26588500",
+    "ambulance": "108",
+    "address": "Ansari Nagar, New Delhi, Delhi 110029"
+  },
+  {
+    "name": "Safdarjung Hospital Delhi",
+    "city": "Delhi",
+    "lat": 28.5678,
+    "lon": 77.2089,
+    "phone": "011-26165060",
+    "ambulance": "108",
+    "address": "Safdarjung Enclave, New Delhi, Delhi 110029"
+  },
+  {
+    "name": "SSKM Hospital Kolkata",
+    "city": "Kolkata",
+    "lat": 22.5401,
+    "lon": 88.3405,
+    "phone": "033-22041111",
+    "ambulance": "108",
+    "address": "Bhowanipore, Kolkata, West Bengal 700020"
+  },
+  {
+    "name": "Apollo Gleneagles Kolkata",
+    "city": "Kolkata",
+    "lat": 22.5805,
+    "lon": 88.4092,
+    "phone": "033-23203040",
+    "ambulance": "108",
+    "address": "EM Bypass, Kolkata, West Bengal 700054"
+  }
+]
