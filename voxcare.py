@@ -1,4 +1,4 @@
-# voxcare.py - VOXCARE AI Backend - India Wide
+# voxcare.py - VOXCARE Backend - India Wide
 import os, math, json, requests
 from google import genai
 
