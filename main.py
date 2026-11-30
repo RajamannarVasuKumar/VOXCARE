@@ -10,6 +10,25 @@ if query_page in ["home", "emergency", "health"]:
 
 st.markdown("""
 <style>
+/* --- VOXCARE PEDDA TITLE - START TO END --- */
+.vox-title {
+    font-size: 62px !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    letter-spacing: 4px !important;
+    color: #0A5CFF !important;
+    width: 100% !important;
+    line-height: 1.1 !important;
+    margin: 0px 0px 5px 0px !important;
+    padding: 0px !important;
+}
+.vox-subtitle {
+    text-align: center !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #333333 !important;
+    margin-bottom: 15px !important;
+}
 div.stButton > button {
     height: 65px !important;
     font-size: 20px !important;
@@ -47,8 +66,9 @@ if "city" not in st.session_state:
 
 # ================= HOME PAGE =================
 if st.session_state.page == "home":
-    st.title("VOXCARE")
-    st.write("INDIA WIDE | Emergency and Health Assistant")
+    # PEDDA VOXCARE TITLE
+    st.markdown('<div class="vox-title">VOXCARE</div>', unsafe_allow_html=True)
+    st.markdown('<div class="vox-subtitle">INDIA WIDE | Emergency and Health Assistant</div>', unsafe_allow_html=True)
     st.session_state.city = st.selectbox("Select City", list(CITIES.keys()))
     lat, lon = CITIES[st.session_state.city]
     st.selectbox("Language", ["English", "Telugu", "Hindi"])
@@ -64,7 +84,8 @@ if st.session_state.page == "home":
 
 # ================= EMERGENCY PAGE =================
 elif st.session_state.page == "emergency":
-    if st.button("⬅ Back", use_container_width=True):
+    # BACK - GREY
+    if st.button("⬅ Back", use_container_width=True, type="secondary"):
         st.session_state.page = "home"
         st.query_params.clear()
         st.rerun()
@@ -83,14 +104,16 @@ elif st.session_state.page == "emergency":
     for h in hospitals[:3]:
         st.write(h["name"] + " - " + str(h["distance_km"]) + " KM - " + str(h.get("phone", "")))
 
-    st.link_button("🔍 Search Hospitals in Google Maps", "https://www.google.com/maps/search/hospital+near+" + str(lat) + "," + str(lon), use_container_width=True)
+    st.link_button("🔍 Search Hospitals in Google Maps", "https://www.google.com/maps/search/hospital+near+" + str(lat) + "," + str(lon), use_container_width=True, type="secondary")
 
-    if st.button("🚨 I AM IN EMERGENCY - HELP", use_container_width=True):
+    # I AM IN EMERGENCY - RED
+    if st.button("🚨 I AM IN EMERGENCY - HELP", use_container_width=True, type="primary"):
         st.error("🚨 Alert Sent! Ambulance Booked - Reaching in 10 mins. Police and Family notified.")
 
 # ================= HEALTH ASSISTANT PAGE =================
 elif st.session_state.page == "health":
-    if st.button("⬅ Back", use_container_width=True):
+    # BACK - GREY
+    if st.button("⬅ Back", use_container_width=True, type="secondary"):
         st.session_state.page = "home"
         st.query_params.clear()
         st.rerun()
@@ -111,7 +134,8 @@ elif st.session_state.page == "health":
     audio = st.audio_input("🎙️ Wispr Flow - Record your voice here", key="wispr_audio")
     user_q = st.text_input("How can I help you today?", key="health_q")
 
-    if st.button("Send", use_container_width=True):
+    # SEND - GREY
+    if st.button("Send", use_container_width=True, type="secondary"):
         final_q = user_q.strip()
         if not final_q and audio is not None:
             with st.spinner("Wispr Flow is listening..."):
